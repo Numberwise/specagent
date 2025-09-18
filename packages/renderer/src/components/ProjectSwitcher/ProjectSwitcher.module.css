@@ -1,0 +1,39 @@
+.projectButton {
+  padding: 8px 12px;
+  border-radius: 8px;
+  border: 1px solid var(--app-border);
+  background: var(--app-bg-secondary);
+  transition: all 0.2s ease;
+  min-width: 240px;
+  max-width: 320px;
+}
+
+.projectButton:hover {
+  background: var(--app-bg-hover);
+  border-color: var(--app-border-hover);
+}
+
+.projectButton[data-menu-opened="true"] {
+  background: var(--app-bg-hover);
+  border-color: var(--app-accent);
+}
+
+.projectName {
+  line-height: 1.2;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.projectPath {
+  line-height: 1.2;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  font-size: 11px;
+}
+
+.chevron {
+  color: var(--app-text-secondary);
+  flex-shrink: 0;
+}

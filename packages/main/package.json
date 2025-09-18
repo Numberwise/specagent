@@ -1,0 +1,35 @@
+{
+  "name": "@specagent/main",
+  "main": "dist/main.cjs",
+  "scripts": {
+    "dev": "concurrently -n MAIN,PRELOAD,RENDERER \"pnpm:dev:main\" \"pnpm -C ../preload dev\" \"pnpm -C ../renderer dev\"",
+    "dev:main": "tsx watch src/main.ts",
+    "build": "pnpm prisma:generate && pnpm prisma:migrate:deploy && tsup",
+    "prisma:generate": "prisma generate",
+    "prisma:migrate:dev": "prisma migrate dev --name init",
+    "prisma:migrate:deploy": "prisma migrate deploy",
+    "lint": "eslint .",
+    "format": "prettier -w .",
+    "test": "vitest"
+  },
+  "dependencies": {
+    "@prisma/client": "^5.18.0",
+    "better-sqlite3": "^11.8.1",
+    "chokidar": "^3.6.0",
+    "concurrently": "^8.2.2",
+    "electron": "^31.2.0",
+    "electron-store": "^9.0.0",
+    "node-pty": "^1.0.0",
+    "ws": "^8.18.3",
+    "zod": "^3.23.8"
+  },
+  "devDependencies": {
+    "@types/ws": "^8.18.1",
+    "eslint": "^9.10.0",
+    "prettier": "^3.3.3",
+    "prisma": "^5.18.0",
+    "tsup": "^8.2.4",
+    "tsx": "^4.19.2",
+    "vitest": "^2.1.1"
+  }
+}

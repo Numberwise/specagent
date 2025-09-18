@@ -1,0 +1,15 @@
+.container {
+  position: relative;
+  height: 100%;
+}
+
+.aiButtonContainer {
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  background: var(--app-bg-primary);
+  padding: 12px 0;
+  margin-bottom: 16px;
+  display: flex;
+  justify-content: flex-end;
+}

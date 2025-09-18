@@ -1,0 +1,172 @@
+.appShell {
+  background: var(--app-bg-primary);
+  height: 100%;
+}
+
+.header {
+  background: var(--app-bg-header);
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  flex-shrink: 0;
+}
+
+.modeBar {
+  background: var(--app-bg-header);
+  border-bottom: 1px solid var(--app-border);
+  display: flex;
+  align-items: center;
+  height: 35px;
+  padding: 0 12px;
+}
+
+.projectName {
+  color: var(--app-text-primary);
+  white-space: nowrap;
+  line-height: 1.2;
+}
+
+.northStarQuote {
+  position: relative;
+  padding: 0 24px;
+  
+  &::before,
+  &::after {
+    content: '"';
+    position: absolute;
+    font-size: 24px;
+    color: var(--app-accent);
+    opacity: 0.3;
+    font-family: Georgia, serif;
+  }
+  
+  &::before {
+    left: 0;
+    top: -5px;
+  }
+  
+  &::after {
+    right: 0;
+    bottom: -5px;
+  }
+}
+
+.dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+}
+
+.green {
+  background-color: #228b22;
+}
+
+.yellow {
+  background-color: #daa520;
+}
+
+.sidebar {
+  background: var(--app-bg-sidebar);
+  border-right: 1px solid var(--app-border);
+  padding: var(--mantine-spacing-md);
+}
+
+.mainPanel {
+  display: flex;
+  flex-direction: column;
+  background: var(--app-bg-primary);
+  height: 100%;
+  overflow: hidden;
+}
+
+.tabs {
+  flex-shrink: 0;
+}
+
+.tabsList {
+  background: var(--app-bg-header);
+  border-bottom: 1px solid var(--app-border);
+  border-radius: 0;
+}
+
+.tab {
+  border-bottom: 2px solid transparent;
+  transition: all 0.2s;
+  color: var(--app-text-secondary);
+  
+  &[data-active="true"] {
+    border-bottom-color: var(--app-accent);
+    color: var(--app-text-primary);
+    font-weight: 600;
+  }
+  
+  &:hover {
+    background: var(--app-bg-header);
+  }
+}
+
+.content {
+  flex: 1;
+  padding: var(--mantine-spacing-md);
+  overflow-y: auto;
+  height: 100%;
+  min-height: 0;
+}
+
+.rightPanel {
+  background: var(--app-bg-secondary);
+  border-left: 1px solid var(--app-border);
+  padding: var(--mantine-spacing-md);
+}
+
+.segmentedRoot {
+  backgroundColor: var(--app-bg-secondary);
+  padding: 4px;
+  border: 1px solid var(--app-border);
+  borderRadius: 8px;
+}
+
+.segmentedControl {
+  border: none;
+}
+
+.segmentedControl[data-active="true"] {
+  backgroundColor: var(--app-accent);
+  color: white;
+}
+
+.segmentedLabel {
+  padding: 8px 16px;
+  fontWeight: 600;
+}
+
+.headerTabs {
+  display: flex;
+  gap: 0;
+}
+
+.headerTab {
+  padding: 0 20px;
+  height: 35px;
+  display: flex;
+  align-items: center;
+  cursor: pointer;
+  color: var(--app-text-secondary);
+  font-size: 12px;
+  background: transparent;
+  border: none;
+  border-right: 1px solid var(--app-border);
+  border-bottom: 2px solid transparent;
+  font-family: inherit;
+  transition: all 0.2s;
+}
+
+.headerTab:hover {
+  color: var(--app-text-primary);
+}
+
+.headerTab.active {
+  color: var(--app-text-primary);
+  background: var(--app-bg-primary);
+  border-bottom-color: var(--app-accent);
+}

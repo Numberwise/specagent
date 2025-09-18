@@ -1,0 +1,227 @@
+.stepContainer {
+  width: 100%;
+  max-width: 600px;
+  display: flex;
+  flex-direction: column;
+  gap: 2rem;
+}
+
+.stepContent {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+}
+
+.stepContent h2 {
+  margin: 0;
+  font-size: 1.75rem;
+  font-weight: 600;
+  text-align: center;
+}
+
+.description {
+  color: var(--app-text-secondary);
+  line-height: 1.6;
+}
+
+.description p {
+  margin: 0 0 1rem 0;
+}
+
+.featureList {
+  background: var(--app-bg-secondary);
+  border-radius: 8px;
+  padding: 1.5rem;
+  margin: 1rem 0;
+}
+
+.featureList h3 {
+  margin: 0 0 1rem 0;
+  font-size: 1rem;
+  font-weight: 600;
+}
+
+.featureList ul {
+  margin: 0;
+  padding-left: 1.5rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+
+.featureList li {
+  color: var(--app-text-secondary);
+}
+
+.featureList strong {
+  color: var(--app-text-primary);
+}
+
+.timeEstimate {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  color: var(--app-text-secondary);
+  font-size: 0.875rem;
+  justify-content: center;
+  margin-top: 1rem;
+}
+
+.stepActions {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding-top: 1rem;
+  border-top: 1px solid var(--app-border);
+}
+
+.primaryButton,
+.secondaryButton {
+  padding: 0.75rem 1.5rem;
+  border-radius: 4px;
+  font-size: 1rem;
+  font-weight: 500;
+  cursor: pointer;
+  transition: all 0.2s;
+  border: none;
+}
+
+.primaryButton {
+  background: var(--app-accent);
+  color: white;
+}
+
+.primaryButton:hover:not(:disabled) {
+  background: var(--app-accent-hover);
+}
+
+.primaryButton:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.secondaryButton {
+  background: transparent;
+  color: var(--app-text-secondary);
+  border: 1px solid var(--app-border);
+}
+
+.secondaryButton:hover {
+  background: var(--app-bg-secondary);
+  color: var(--app-text-primary);
+}
+
+/* Status indicators */
+.statusCheck {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  padding: 1rem;
+  background: var(--app-bg-secondary);
+  border-radius: 6px;
+  margin: 0.5rem 0;
+}
+
+.statusIcon {
+  width: 1.5rem;
+  height: 1.5rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.statusIcon.success {
+  color: var(--app-success);
+}
+
+.statusIcon.error {
+  color: var(--app-error);
+}
+
+.statusIcon.loading {
+  color: var(--app-accent);
+}
+
+.statusText {
+  flex: 1;
+}
+
+.statusText strong {
+  display: block;
+  margin-bottom: 0.25rem;
+}
+
+.statusText span {
+  font-size: 0.875rem;
+  color: var(--app-text-secondary);
+}
+
+/* Loading spinner */
+@keyframes spin {
+  to { transform: rotate(360deg); }
+}
+
+.spinner {
+  display: inline-block;
+  width: 1rem;
+  height: 1rem;
+  border: 2px solid var(--app-border);
+  border-top-color: var(--app-accent);
+  border-radius: 50%;
+  animation: spin 1s linear infinite;
+}
+
+/* Form elements */
+.formGroup {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  margin-bottom: 1rem;
+}
+
+.formGroup label {
+  font-weight: 500;
+  font-size: 0.875rem;
+}
+
+.formGroup input {
+  padding: 0.75rem;
+  border: 1px solid var(--app-border);
+  border-radius: 4px;
+  background: var(--app-bg-primary);
+  color: var(--app-text-primary);
+  font-size: 1rem;
+}
+
+.formGroup input:focus {
+  outline: none;
+  border-color: var(--app-accent);
+}
+
+.formHint {
+  font-size: 0.75rem;
+  color: var(--app-text-secondary);
+}
+
+/* Error messages */
+.errorMessage {
+  background: rgba(255, 0, 0, 0.1);
+  border: 1px solid rgba(255, 0, 0, 0.3);
+  border-radius: 4px;
+  padding: 0.75rem;
+  color: var(--app-error);
+  font-size: 0.875rem;
+  margin: 0.5rem 0;
+}
+
+/* Success messages */
+.successMessage {
+  background: rgba(0, 255, 0, 0.1);
+  border: 1px solid rgba(0, 255, 0, 0.3);
+  border-radius: 4px;
+  padding: 0.75rem;
+  color: var(--app-success);
+  font-size: 0.875rem;
+  margin: 0.5rem 0;
+}

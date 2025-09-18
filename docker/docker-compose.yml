@@ -1,0 +1,69 @@
+version: '3.8'
+
+services:
+  specagent-base:
+    build:
+      context: ./base
+      dockerfile: Dockerfile
+    container_name: specagent-base
+    image: specagent:base
+    hostname: specagent-dev
+    volumes:
+      # Docker socket for Docker-in-Docker
+      - /var/run/docker.sock:/var/run/docker.sock
+      # Project workspaces - bind mount for development
+      - ${SPECAGENT_WORKSPACE:-./workspace}:/workspace/projects
+      # Shared cache and tools
+      - specagent-shared:/workspace/shared
+      # Agent runtime
+      - ../agent-server:/workspace/orchestrator/agent-runtime
+    ports:
+      # Agent API server
+      - "3100:3100"
+      # Ollama
+      - "11434:11434"
+      # Additional ports for development servers
+      - "3000-3099:3000-3099"
+      - "8000-8099:8000-8099"
+    environment:
+      # Container environment
+      - NODE_ENV=development
+      - DOCKER_HOST=unix:///var/run/docker.sock
+      # AI SDK Keys (to be provided by Electron)
+      - ANTHROPIC_API_KEY=${ANTHROPIC_API_KEY:-}
+      - OPENAI_API_KEY=${OPENAI_API_KEY:-}
+      - GOOGLE_API_KEY=${GOOGLE_API_KEY:-}
+      # Resource limits
+      - CONTAINER_MEMORY_LIMIT=${CONTAINER_MEMORY_LIMIT:-4g}
+      - CONTAINER_CPU_LIMIT=${CONTAINER_CPU_LIMIT:-2}
+    networks:
+      - specagent-network
+    restart: unless-stopped
+    deploy:
+      resources:
+        limits:
+          memory: ${CONTAINER_MEMORY_LIMIT:-4g}
+          cpus: ${CONTAINER_CPU_LIMIT:-2}
+        reservations:
+          memory: 1g
+          cpus: '0.5'
+
+  # Optional: Separate containers for isolated projects
+  # These are created dynamically by the Docker management service
+  # specagent-project-{id}:
+  #   extends:
+  #     service: specagent-base
+  #   container_name: specagent-project-${PROJECT_ID}
+  #   volumes:
+  #     - ${PROJECT_PATH}:/workspace/projects/${PROJECT_ID}
+
+networks:
+  specagent-network:
+    driver: bridge
+    ipam:
+      config:
+        - subnet: 172.20.0.0/16
+
+volumes:
+  specagent-shared:
+    driver: local

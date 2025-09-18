@@ -1,0 +1,85 @@
+.container {
+  height: 100%;
+  background: var(--app-bg-secondary);
+  border-top: 1px solid var(--app-border);
+  display: flex;
+  flex-direction: column;
+}
+
+.tabs {
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+}
+
+.tabsList {
+  background: var(--app-bg-primary);
+  border-bottom: 1px solid var(--app-border);
+  padding: 0 8px;
+  min-height: 32px;
+  gap: 0;
+}
+
+.tab {
+  font-size: 12px;
+  padding: 0 12px;
+  height: 32px;
+  border: none;
+  background: transparent;
+  color: var(--app-text-secondary);
+  font-weight: 500;
+  border-radius: 0;
+  transition: all 0.2s;
+}
+
+.tab:hover {
+  background: var(--app-tree-hover);
+  color: var(--app-text-primary);
+}
+
+.tab[data-active] {
+  background: transparent;
+  color: var(--app-text-primary);
+  border-bottom: 2px solid var(--app-accent);
+}
+
+.panel {
+  flex: 1;
+  height: calc(100% - 32px);
+  background: #1a1d23;
+}
+
+[data-mantine-color-scheme="light"] .panel {
+  background: #f3f3f3;
+}
+
+.terminalContent {
+  padding: 8px 12px;
+  font-family: 'SF Mono', 'Monaco', 'Inconsolata', 'Fira Code', 'Menlo', 'Consolas', 'DejaVu Sans Mono', 'Ubuntu Mono', monospace;
+  font-size: 12px;
+  line-height: 1.5;
+  letter-spacing: 0;
+  font-weight: 400;
+  -webkit-font-smoothing: none;
+  -moz-osx-font-smoothing: auto;
+}
+
+.terminalLine {
+  margin-bottom: 4px;
+  white-space: pre-wrap;
+  font-family: inherit;
+  font-size: inherit;
+  line-height: inherit;
+  letter-spacing: inherit;
+}
+
+/* Force font styles with higher specificity */
+.panel .terminalContent * {
+  font-family: 'SF Mono', 'Monaco', 'Inconsolata', 'Fira Code', 'Menlo', 'Consolas', 'DejaVu Sans Mono', 'Ubuntu Mono', monospace !important;
+  font-size: 12px !important;
+  line-height: 1.5 !important;
+  letter-spacing: 0 !important;
+  font-weight: 400 !important;
+  -webkit-font-smoothing: none !important;
+  -moz-osx-font-smoothing: auto !important;
+}

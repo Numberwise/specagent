@@ -1,0 +1,48 @@
+{
+  "name": "specagent",
+  "version": "1.0.0",
+  "description": "A secure, spec-driven Electron desktop app for multi-agent code generation",
+  "author": "SpecAgent Team",
+  "main": "packages/main/dist/main.cjs",
+  "private": true,
+  "packageManager": "pnpm@9",
+  "type": "module",
+  "scripts": {
+    "dev": "cross-env NODE_ENV=development pnpm -C packages/main dev",
+    "dev:ui": "pnpm -C packages/renderer dev",
+    "build": "pnpm -r build",
+    "dist:dir": "pnpm build && electron-builder --dir",
+    "dist": "pnpm build && electron-builder --publish never",
+    "dist:publish": "pnpm build && electron-builder",
+    "lint": "pnpm -r lint",
+    "format": "pnpm -r format",
+    "format:check": "prettier --check \"packages/**/*.{js,ts,jsx,tsx,json}\"",
+    "test": "pnpm -r test",
+    "test:smoke": "playwright test",
+    "test:csp": "playwright test playwright/csp.test.ts",
+    "typecheck": "pnpm -r exec tsc --noEmit",
+    "verify-assets": "node scripts/verify-assets.js",
+    "preflight": "node scripts/preflight.js",
+    "preflight:quick": "pnpm typecheck && pnpm lint"
+  },
+  "devDependencies": {
+    "@playwright/test": "^1.40.0",
+    "@typescript-eslint/eslint-plugin": "^7.18.0",
+    "@typescript-eslint/parser": "^7.18.0",
+    "chalk": "^5.3.0",
+    "cross-env": "^7.0.3",
+    "electron": "^31.2.0",
+    "electron-builder": "^24.13.3",
+    "eslint": "^9.0.0",
+    "ora": "^8.0.1",
+    "playwright": "^1.40.0",
+    "prettier": "^3.3.3",
+    "typescript": "^5.6.2"
+  },
+  "dependencies": {
+    "@types/handlebars": "^4.1.0",
+    "@types/node": "^24.5.2",
+    "chokidar": "^3.6.0",
+    "handlebars": "^4.7.8"
+  }
+}

@@ -1,0 +1,22 @@
+.chatArea {
+  background: var(--app-bg-secondary);
+  border-radius: 8px;
+  padding: 16px;
+}
+
+.userMessage {
+  background: var(--app-accent);
+  color: white;
+  margin-left: 48px;
+}
+
+.assistantMessage {
+  background: var(--app-bg-card);
+  border: 1px solid var(--app-border);
+  margin-right: 48px;
+}
+
+.userMessage svg,
+.assistantMessage svg {
+  color: currentColor;
+}

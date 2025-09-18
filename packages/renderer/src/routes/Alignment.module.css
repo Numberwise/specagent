@@ -1,0 +1,74 @@
+.container {
+  height: 100%;
+  overflow-y: auto;
+}
+
+.cardTitle {
+  font-size: 16px;
+  font-weight: 600;
+  display: flex;
+  align-items: center;
+}
+
+.alignmentCard {
+  background: transparent;
+  border: 1px solid var(--app-border);
+  text-align: center;
+  padding: var(--mantine-spacing-md);
+}
+
+.alignmentIcon {
+  width: 40px;
+  height: 40px;
+  margin: 0 auto;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.alignmentIcon.success {
+  background: rgba(34, 139, 34, 0.1);
+  color: var(--mantine-color-green-6);
+}
+
+.alignmentIcon.warning {
+  background: rgba(218, 165, 32, 0.1);
+  color: var(--mantine-color-yellow-6);
+}
+
+.alignmentIcon.danger {
+  background: rgba(178, 34, 34, 0.1);
+  color: var(--mantine-color-red-6);
+}
+
+.flowDiagram {
+  background: transparent;
+  border: 1px solid var(--app-border);
+  border-radius: 8px;
+  padding: var(--mantine-spacing-xl);
+}
+
+.flowLevel {
+  position: relative;
+  margin-bottom: var(--mantine-spacing-xl);
+}
+
+.flowLevel:last-child {
+  margin-bottom: 0;
+}
+
+.flowBox {
+  background: transparent;
+  border: 1px solid var(--app-border);
+  border-radius: 6px;
+  padding: var(--mantine-spacing-md);
+  text-align: center;
+}
+
+.flowArrow {
+  text-align: center;
+  color: var(--app-text-secondary);
+  font-size: 20px;
+  margin: var(--mantine-spacing-xs) 0;
+}

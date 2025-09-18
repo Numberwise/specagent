@@ -1,0 +1,141 @@
+.container {
+  height: 100%;
+  overflow-y: auto;
+  padding: 4px 0;
+  display: flex;
+  flex-direction: column;
+}
+
+/* Hierarchy item wrapper - ensure each item is on its own line */
+.hierarchyItem {
+  display: block;
+  width: 100%;
+}
+
+.section {
+  margin-bottom: 24px;
+}
+
+.sectionTitle {
+  font-size: 11px;
+  font-weight: 600;
+  color: var(--app-text-secondary);
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  margin-bottom: 8px;
+  padding: 0 12px;
+}
+
+.hierarchyNode {
+  display: flex;
+  align-items: center;
+  width: 100%;
+  padding: 0 8px;
+  min-height: 22px;
+  background: transparent;
+  border: none;
+  border-radius: 0;
+  cursor: pointer;
+  transition: all 0.15s;
+  position: relative;
+  margin: 0 0 2px 0;
+  font-size: 13px;
+  gap: 4px;
+}
+
+.hierarchyNode:hover {
+  background: var(--app-tree-hover);
+}
+
+.hierarchyNode.selected {
+  background: var(--app-tree-selected) !important;
+  color: var(--app-accent);
+}
+
+.hierarchyNode.selected .nodeIcon {
+  color: var(--app-accent);
+}
+
+/* Hierarchy indentation */
+.hierarchyNode[data-level="0"] {
+  padding-left: 8px;
+  font-weight: 600;
+  margin-bottom: 2px;
+}
+
+.hierarchyNode[data-level="1"] {
+  padding-left: 28px;
+  font-weight: 500;
+}
+
+.hierarchyNode[data-level="2"] {
+  padding-left: 48px;
+}
+
+.hierarchyNode[data-level="3"] {
+  padding-left: 68px;
+}
+
+.hierarchyNode[data-level="4"] {
+  padding-left: 88px;
+  font-size: 12px;
+}
+
+.expandIcon {
+  width: 16px;
+  height: 16px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--app-text-secondary);
+  transition: all 0.15s;
+  border-radius: 3px;
+  margin-right: 2px;
+}
+
+.expandIcon:hover {
+  background: var(--app-bg-secondary);
+  color: var(--app-text-primary);
+}
+
+.nodeIcon {
+  width: 16px;
+  height: 16px;
+  margin-right: 6px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--app-text-secondary);
+}
+
+.nodeContent {
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+}
+
+.childrenContainer {
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+}
+
+/* Removed issueCard styles as we're using tree structure now */
+
+.addButton {
+  opacity: 0;
+  transition: all 0.2s;
+  margin-left: auto;
+  margin-right: 8px;
+  color: var(--app-text-secondary);
+}
+
+.hierarchyNode:hover .addButton,
+.addButton[data-menu-opened="true"] {
+  opacity: 1;
+}
+
+.addButton:hover {
+  background: var(--app-bg-secondary);
+  color: var(--app-text-primary);
+}

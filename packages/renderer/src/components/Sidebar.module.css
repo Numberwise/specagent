@@ -1,0 +1,105 @@
+.sectionHeader {
+  width: 100%;
+  padding: 4px 0;
+  text-align: left;
+  transition: all 0.2s;
+  
+  &:hover {
+    opacity: 0.8;
+  }
+}
+
+.sectionTitle {
+  font-size: 11px;
+  font-weight: 600;
+  color: var(--app-text-secondary);
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+.sectionContent {
+  padding: var(--mantine-spacing-xs) 0;
+  margin-left: 20px;
+}
+
+.northStarCard {
+  background: var(--app-bg-card);
+  border: 1px solid var(--app-border);
+  border-left: 3px solid var(--app-accent);
+}
+
+.sidebarItem {
+  background: var(--app-bg-card);
+  border: 1px solid var(--app-border);
+  cursor: pointer;
+  transition: all 0.2s;
+  
+  &:hover {
+    transform: translateY(-1px);
+    box-shadow: var(--mantine-shadow-sm);
+  }
+  
+  &.active {
+    border-left: 3px solid var(--app-accent);
+  }
+}
+
+.itemTitle {
+  font-size: 14px;
+  font-weight: 600;
+  margin-bottom: 4px;
+}
+
+.itemMeta {
+  color: var(--mantine-color-gray-6);
+}
+
+.badge-active {
+  background: #d4edda;
+  color: #155724;
+}
+
+.badge-review {
+  background: #e2e3ff;
+  color: #383d41;
+}
+
+.badge-completed {
+  background: #e9ecef;
+  color: #495057;
+}
+
+.queueItem {
+  background: var(--app-bg-card);
+  border: 1px solid var(--app-border);
+  transition: all 0.2s;
+  
+  &:hover {
+    transform: translateY(-1px);
+    box-shadow: var(--mantine-shadow-sm);
+  }
+}
+
+.agentBadgeClaude {
+  background: var(--app-accent);
+  color: white;
+  font-weight: 700;
+}
+
+.agentBadgeGPT4 {
+  background: #228b22;
+  color: white;
+  font-weight: 700;
+}
+
+.agentBadgeGemini {
+  background: #9370db;
+  color: white;
+  font-weight: 700;
+}
+
+.performanceCard {
+  background: var(--app-bg-card);
+  border: 1px solid var(--app-border);
+}
+

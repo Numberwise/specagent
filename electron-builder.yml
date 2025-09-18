@@ -1,0 +1,45 @@
+appId: com.specagent.app
+productName: SpecAgent
+directories:
+  output: dist
+  buildResources: build
+files:
+  - "packages/main/dist/**"
+  - "packages/preload/dist/**" 
+  - "packages/renderer/dist/**"
+  - "!**/*.map"
+  - "package.json"
+  - "node_modules/**/*"
+  - "!node_modules/*/{README.md,LICENSE,CHANGELOG.md,*.map}"
+  - "!node_modules/.cache"
+  - "!node_modules/.bin"
+  - from: "node_modules/.pnpm/node-pty@1.0.0/node_modules/node-pty"
+    to: "node_modules/node-pty"
+    filter: ["**/*"]
+  - from: "node_modules/.pnpm/@prisma+client@5.22.0_prisma@5.22.0/node_modules/@prisma/client"
+    to: "node_modules/@prisma/client"
+    filter: ["**/*"]
+  - from: "node_modules/.pnpm/better-sqlite3@11.8.1/node_modules/better-sqlite3"
+    to: "node_modules/better-sqlite3"
+    filter: ["**/*"]
+includeSubNodeModules: true
+npmRebuild: true
+extraResources:
+  - from: "node_modules/.pnpm/@prisma+engines@5.22.0/node_modules/@prisma/engines"
+    to: "prisma"
+    filter: ["**/*"]
+  - from: "packages/main/prisma/specagent.db"
+    to: "db/specagent.db"
+asarUnpack:
+  - "resources/prisma/**"
+  - "**/*.node"
+mac:
+  category: public.app-category.developer-tools
+  hardenedRuntime: true
+  entitlements: "build/entitlements.mac.plist"
+win:
+  target: nsis
+linux:
+  target:
+    - AppImage
+    - deb

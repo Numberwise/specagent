@@ -1,0 +1,73 @@
+.container {
+  padding-bottom: 24px;
+}
+
+.emptyState {
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.cardTitle {
+  font-size: 16px;
+  font-weight: 600;
+  margin-bottom: 16px;
+}
+
+.metricCard {
+  background: var(--app-bg-secondary);
+  text-align: center;
+  padding: var(--mantine-spacing-md);
+}
+
+.alignmentCard {
+  background: var(--app-bg-secondary);
+  text-align: center;
+  padding: var(--mantine-spacing-md);
+}
+
+.alignmentIcon {
+  width: 40px;
+  height: 40px;
+  margin: 0 auto;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: rgba(34, 139, 34, 0.1);
+  color: var(--mantine-color-green-6);
+}
+
+.featureItem {
+  background: var(--app-bg-secondary);
+  border-radius: 6px;
+  border: 1px solid var(--app-border);
+}
+
+.storyItem {
+  background: var(--app-bg-secondary);
+  border-radius: 6px;
+  border: 1px solid var(--app-border);
+}
+
+.northStarBox {
+  background: var(--app-bg-secondary);
+  border: 2px solid var(--app-accent);
+  border-radius: 8px;
+  padding: 16px;
+  display: flex;
+  gap: 12px;
+  align-items: flex-start;
+}
+
+.alignmentBox {
+  background: var(--app-bg-secondary);
+  border: 1px solid var(--app-border);
+  border-radius: 8px;
+  padding: 12px;
+  display: flex;
+  gap: 12px;
+  align-items: center;
+  margin-top: 8px;
+}

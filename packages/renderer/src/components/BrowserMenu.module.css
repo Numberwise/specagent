@@ -1,0 +1,21 @@
+.menuBar {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 40px;
+  background: var(--app-bg-header);
+  border-bottom: 1px solid var(--app-border);
+  z-index: 9999;
+  display: flex;
+  align-items: center;
+}
+
+.burger {
+  cursor: pointer;
+  transition: all 0.2s;
+  
+  &:hover {
+    opacity: 0.8;
+  }
+}

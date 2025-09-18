@@ -1,0 +1,20 @@
+{
+  "name": "@specagent/preload",
+  "main": "dist/preload.cjs",
+  "scripts": {
+    "build": "tsup",
+    "dev": "tsup src/preload.ts --format cjs --out-dir dist --no-dts --watch",
+    "lint": "eslint .",
+    "format": "prettier -w ."
+  },
+  "dependencies": {
+    "electron": "^31.2.0",
+    "zod": "^3.23.8"
+  },
+  "devDependencies": {
+    "typescript": "^5.6.2",
+    "tsup": "^8.2.4",
+    "eslint": "^9.10.0",
+    "prettier": "^3.3.3"
+  }
+}

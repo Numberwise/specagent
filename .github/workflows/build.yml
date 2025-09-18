@@ -1,0 +1,93 @@
+name: Build and Package
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+jobs:
+  build:
+    strategy:
+      matrix:
+        os: [ubuntu-latest, macos-latest, windows-latest]
+    
+    runs-on: ${{ matrix.os }}
+    
+    steps:
+      - uses: actions/checkout@v4
+      
+      - uses: pnpm/action-setup@v2
+        with:
+          version: 9
+      
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+          cache: 'pnpm'
+      
+      # Cache electron binaries
+      - name: Cache Electron
+        uses: actions/cache@v3
+        with:
+          path: ~/.cache/electron
+          key: ${{ runner.os }}-electron-${{ hashFiles('**/package-lock.json') }}
+          restore-keys: |
+            ${{ runner.os }}-electron-
+      
+      # Cache pnpm store
+      - name: Cache pnpm store
+        uses: actions/cache@v3
+        with:
+          path: ~/.pnpm-store
+          key: ${{ runner.os }}-pnpm-store-${{ hashFiles('**/pnpm-lock.yaml') }}
+          restore-keys: |
+            ${{ runner.os }}-pnpm-store-
+      
+      # Cache electron-builder
+      - name: Cache electron-builder
+        uses: actions/cache@v3
+        with:
+          path: ~/.cache/electron-builder
+          key: ${{ runner.os }}-electron-builder-${{ hashFiles('**/package-lock.json') }}
+          restore-keys: |
+            ${{ runner.os }}-electron-builder-
+      
+      - name: Install dependencies
+        run: pnpm install --frozen-lockfile
+      
+      - name: Run preflight checks
+        run: pnpm run preflight:quick
+      
+      - name: Build packages
+        run: pnpm build
+      
+      - name: Verify assets
+        run: pnpm run verify-assets
+      
+      # Quick packaging test first
+      - name: Quick package test (--dir)
+        run: pnpm run dist:dir
+      
+      # Full packaging only if quick test passes
+      - name: Package application
+        if: success()
+        run: pnpm run dist
+      
+      # Run CSP tests on packaged app
+      - name: Run CSP tests
+        if: matrix.os != 'windows-latest' # Skip on Windows due to Playwright limitations
+        run: pnpm run test:csp
+      
+      - name: Upload artifacts
+        uses: actions/upload-artifact@v3
+        if: success()
+        with:
+          name: ${{ matrix.os }}-build
+          path: |
+            dist/*.dmg
+            dist/*.zip
+            dist/*.AppImage
+            dist/*.deb
+            dist/*.exe
+            dist/*.msi

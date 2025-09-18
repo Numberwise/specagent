@@ -1,0 +1,153 @@
+.wizard {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: var(--app-bg-primary);
+  display: flex;
+  flex-direction: column;
+  z-index: 1000;
+}
+
+.header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 2rem;
+  border-bottom: 1px solid var(--app-border);
+}
+
+.header h1 {
+  margin: 0;
+  font-size: 1.5rem;
+  font-weight: 600;
+}
+
+.skipButton {
+  padding: 0.5rem 1rem;
+  background: transparent;
+  border: 1px solid var(--app-border);
+  border-radius: 4px;
+  color: var(--app-text-secondary);
+  cursor: pointer;
+  transition: all 0.2s;
+}
+
+.skipButton:hover {
+  background: var(--app-bg-secondary);
+  color: var(--app-text-primary);
+}
+
+.progress {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 2rem;
+  gap: 2rem;
+  position: relative;
+}
+
+.progressStep {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.5rem;
+  opacity: 0.5;
+  transition: opacity 0.3s;
+}
+
+.progressStep.active {
+  opacity: 1;
+}
+
+.progressDot {
+  width: 2.5rem;
+  height: 2.5rem;
+  border-radius: 50%;
+  border: 2px solid var(--app-border);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--app-bg-primary);
+  font-weight: 600;
+  transition: all 0.3s;
+  position: relative;
+  z-index: 2;
+}
+
+.progressStep.active .progressDot {
+  border-color: var(--app-accent);
+  color: var(--app-accent);
+}
+
+.progressStep.completed .progressDot {
+  background: var(--app-accent);
+  color: white;
+  border-color: var(--app-accent);
+}
+
+.progressLabel {
+  font-size: 0.875rem;
+  color: var(--app-text-secondary);
+  white-space: nowrap;
+}
+
+.progressStep.active .progressLabel {
+  color: var(--app-text-primary);
+}
+
+/* Progress line connector */
+.progress::before {
+  content: '';
+  position: absolute;
+  top: 2.75rem;
+  left: 20%;
+  right: 20%;
+  height: 2px;
+  background: var(--app-border);
+  z-index: 1;
+}
+
+.content {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 2rem;
+  overflow-y: auto;
+}
+
+/* Step animations */
+@keyframes slideIn {
+  from {
+    opacity: 0;
+    transform: translateX(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+.content > * {
+  animation: slideIn 0.3s ease-out;
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+  .progress {
+    flex-wrap: wrap;
+    gap: 1rem;
+  }
+  
+  .progressLabel {
+    font-size: 0.75rem;
+  }
+  
+  .progressDot {
+    width: 2rem;
+    height: 2rem;
+    font-size: 0.875rem;
+  }
+}

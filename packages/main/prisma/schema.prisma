@@ -1,0 +1,142 @@
+datasource db { 
+  provider = "sqlite"
+  url = "file:./specagent.db"
+}
+
+generator client { 
+  provider = "prisma-client-js" 
+}
+
+model Run {
+  id         String   @id @default(cuid())
+  createdAt  DateTime @default(now())
+  updatedAt  DateTime @updatedAt
+  storyId    String
+  status     String   // Changed from enum to String for SQLite compatibility
+  providers  String   // Changed from String[] to String (will store as JSON string)
+  logs       String?  // Changed from Json to String (will store as JSON string)
+  resultPath String?
+  projectId  String?
+  project    Project? @relation(fields: [projectId], references: [id])
+}
+
+model Project {
+  id                String   @id @default(cuid())
+  createdAt         DateTime @default(now())
+  updatedAt         DateTime @updatedAt
+  name              String
+  path              String   @unique
+  type              String   // 'greenfield' or 'brownfield'
+  containerStrategy String   // 'shared' or 'isolated'
+  dependencies      String   // JSON string of DependencyMap
+  status            String   // 'active', 'sleeping', or 'archived'
+  lastActive        DateTime @default(now())
+  resourceLimits    String?  // JSON string of ResourceConfig
+  metadata          String?  // JSON string for additional data
+  
+  // Relations
+  runs              Run[]
+  agents            Agent[]
+  tasks             Task[]
+}
+
+model Agent {
+  id         String   @id @default(cuid())
+  createdAt  DateTime @default(now())
+  updatedAt  DateTime @updatedAt
+  name       String   // e.g., 'claude', 'gpt4', 'gemini'
+  type       String   // e.g., 'anthropic', 'openai', 'google'
+  projectId  String
+  project    Project  @relation(fields: [projectId], references: [id])
+  worktree   String?  // Git worktree path for this agent
+  branch     String?  // Git branch name
+  status     String   // 'idle', 'working', 'completed', 'failed'
+  lastActive DateTime @default(now())
+  metadata   String?  // JSON string for agent-specific data
+  tasks      Task[]   // Tasks assigned to this agent
+}
+
+model Task {
+  id              String        @id @default(cuid())
+  createdAt       DateTime      @default(now())
+  updatedAt       DateTime      @updatedAt
+  title           String
+  description     String?
+  type            String        // 'feature', 'bug', 'refactor', 'ops', 'other'
+  status          String        @default("todo") // 'todo', 'in_progress', 'completed', 'archived'
+  priority        String        @default("medium") // 'urgent', 'high', 'medium', 'low'
+  impact          String?       // Impact description or metric
+  points          Int           @default(1) // Story points
+  ticketId        String?       // External ticket ID (e.g., JIRA)
+  
+  // Timeline/Planning fields
+  lane            String?       // Lane assignment (features, bugs, refactor, ops)
+  week            Int?          // Week number (0-based, null for unscheduled)
+  priorityOrder   Int           @default(999) // Order within priority list
+  
+  // Eisenhower Matrix fields
+  urgent          Boolean       @default(false)
+  important       Boolean       @default(false)
+  
+  // Relationships
+  projectId       String
+  project         Project       @relation(fields: [projectId], references: [id])
+  assignedAgentId String?
+  assignedAgent   Agent?        @relation(fields: [assignedAgentId], references: [id])
+  parentTaskId    String?
+  parentTask      Task?         @relation("SubTasks", fields: [parentTaskId], references: [id])
+  subTasks        Task[]        @relation("SubTasks")
+  history         TaskHistory[]
+  
+  // AI-related fields
+  aiGenerated     Boolean       @default(false)
+  aiContext       String?       // JSON string of AI generation context
+  executionLog    String?       // JSON string of execution results
+  
+  // Additional metadata
+  metadata        String?       // JSON string for flexible data storage
+  
+  @@index([projectId, status])
+  @@index([projectId, type])
+  @@index([projectId, week, lane])
+  @@index([priorityOrder])
+}
+
+model TaskHistory {
+  id          String   @id @default(cuid())
+  createdAt   DateTime @default(now())
+  taskId      String
+  task        Task     @relation(fields: [taskId], references: [id])
+  action      String   // 'created', 'updated', 'moved', 'completed', etc.
+  changes     String   // JSON string of what changed
+  userId      String?  // Who made the change (null for system/AI)
+  agentId     String?  // Which agent made the change
+  
+  @@index([taskId, createdAt])
+}
+
+model UserPreferences {
+  id                String   @id @default(cuid())
+  createdAt         DateTime @default(now())
+  updatedAt         DateTime @updatedAt
+  userId            String   @unique // For now, we'll use a fixed user ID
+  
+  // UI State
+  activeView        String   @default("timeline") // 'timeline', 'kanban', 'eisenhower'
+  collapsedSections String   @default("[]") // JSON array of collapsed section IDs
+  panelSizes        String   @default("{}") // JSON object of panel sizes
+  
+  // Task View Preferences  
+  taskFilters       String   @default("{}") // JSON object of active filters
+  taskSorting       String   @default("{}") // JSON object of sorting preferences
+  hiddenLanes       String   @default("[]") // JSON array of hidden lane IDs
+  weekViewRange     Int      @default(4) // Number of weeks to show
+  
+  // Theme and Display
+  theme             String   @default("light") // 'light', 'dark', 'auto'
+  compactMode       Boolean  @default(false)
+  showCompletedTasks Boolean @default(true)
+  
+  // Additional preferences
+  metadata          String?  // JSON string for flexible preference storage
+}

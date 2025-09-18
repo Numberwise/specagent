@@ -1,0 +1,26 @@
+node_modules/
+dist/
+build/
+*.log
+.DS_Store
+.env
+.env.local
+*.db
+*.db-journal
+.prisma/
+packages/*/dist/
+packages/main/prisma/specagent.db
+packages/main/prisma/specagent.db-journal
+
+# PostgreSQL resources (development)
+resources/postgres/bin/
+resources/postgres/lib/
+resources/postgres/share/
+
+# SpecAgent project folders
+.superspec/
+
+# Electron
+release/
+*.app/
+*.dmg

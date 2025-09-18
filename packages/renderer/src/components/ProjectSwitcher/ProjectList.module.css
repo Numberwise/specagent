@@ -1,0 +1,13 @@
+.projectItem {
+  padding: 8px 12px;
+  border-radius: 6px;
+  cursor: pointer;
+}
+
+.projectItem:hover {
+  background: var(--app-bg-hover);
+}
+
+.checkIcon {
+  color: var(--app-accent);
+}

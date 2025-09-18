@@ -1,0 +1,249 @@
+datasource db { 
+  provider = "sqlite"
+  url = "file:./specagent.db"
+}
+
+generator client { 
+  provider = "prisma-client-js" 
+}
+
+// ===== EXISTING MODELS (kept for compatibility) =====
+
+model Run {
+  id         String   @id @default(cuid())
+  createdAt  DateTime @default(now())
+  updatedAt  DateTime @updatedAt
+  storyId    String
+  status     String   
+  providers  String   
+  logs       String?  
+  resultPath String?
+  projectId  String?
+  project    Project? @relation(fields: [projectId], references: [id])
+}
+
+model Project {
+  id                String   @id @default(cuid())
+  createdAt         DateTime @default(now())
+  updatedAt         DateTime @updatedAt
+  name              String
+  path              String   @unique
+  type              String   
+  containerStrategy String   
+  dependencies      String   
+  status            String   
+  lastActive        DateTime @default(now())
+  resourceLimits    String?  
+  metadata          String?  
+  
+  // Relations
+  runs              Run[]
+  agents            Agent[]
+  tasks             Task[]
+  specs             Spec[]    // New relation to specs
+}
+
+model Agent {
+  id         String   @id @default(cuid())
+  createdAt  DateTime @default(now())
+  updatedAt  DateTime @updatedAt
+  name       String   
+  type       String   
+  projectId  String
+  project    Project  @relation(fields: [projectId], references: [id])
+  worktree   String?  
+  branch     String?  
+  status     String   
+  lastActive DateTime @default(now())
+  metadata   String?  
+  tasks      Task[]   
+}
+
+model Task {
+  id              String        @id @default(cuid())
+  createdAt       DateTime      @default(now())
+  updatedAt       DateTime      @updatedAt
+  title           String
+  description     String?
+  type            String        
+  status          String        @default("todo") 
+  priority        String        @default("medium") 
+  impact          String?       
+  points          Int           @default(1) 
+  ticketId        String?       
+  
+  // Timeline/Planning fields
+  lane            String?       
+  week            Int?          
+  priorityOrder   Int           @default(999) 
+  
+  // Eisenhower Matrix fields
+  urgent          Boolean       @default(false)
+  important       Boolean       @default(false)
+  
+  // Relationships
+  projectId       String
+  project         Project       @relation(fields: [projectId], references: [id])
+  assignedAgentId String?
+  assignedAgent   Agent?        @relation(fields: [assignedAgentId], references: [id])
+  parentTaskId    String?
+  parentTask      Task?         @relation("SubTasks", fields: [parentTaskId], references: [id])
+  subTasks        Task[]        @relation("SubTasks")
+  history         TaskHistory[]
+  
+  // Link to Spec if this task came from a user story
+  specId          String?
+  spec            Spec?         @relation(fields: [specId], references: [id])
+  
+  // AI-related fields
+  aiGenerated     Boolean       @default(false)
+  aiContext       String?       
+  executionLog    String?       
+  
+  // Additional metadata
+  metadata        String?       
+  
+  @@index([projectId, status])
+  @@index([projectId, type])
+  @@index([projectId, week, lane])
+  @@index([priorityOrder])
+  @@index([specId])
+}
+
+model TaskHistory {
+  id          String   @id @default(cuid())
+  createdAt   DateTime @default(now())
+  taskId      String
+  task        Task     @relation(fields: [taskId], references: [id])
+  action      String   
+  changes     String   
+  userId      String?  
+  agentId     String?  
+  
+  @@index([taskId, createdAt])
+}
+
+model UserPreferences {
+  id                String   @id @default(cuid())
+  createdAt         DateTime @default(now())
+  updatedAt         DateTime @updatedAt
+  userId            String   @unique 
+  
+  // UI State
+  activeView        String   @default("timeline") 
+  collapsedSections String   @default("[]") 
+  panelSizes        String   @default("{}") 
+  
+  // Task View Preferences  
+  taskFilters       String   @default("{}") 
+  taskSorting       String   @default("{}") 
+  hiddenLanes       String   @default("[]") 
+  weekViewRange     Int      @default(4) 
+  
+  // Theme and Display
+  theme             String   @default("light") 
+  compactMode       Boolean  @default(false)
+  showCompletedTasks Boolean @default(true)
+  
+  // Additional preferences
+  metadata          String?  
+}
+
+// ===== NEW SPEC MODELS =====
+
+model Spec {
+  id              String         @id @default(cuid())
+  createdAt       DateTime       @default(now())
+  updatedAt       DateTime       @updatedAt
+  
+  // Stable ID for references (e.g., SP-1001, PRD-2001, TH-3001)
+  specId          String         @unique
+  type            String         // 'northstar', 'prd', 'theme', 'feature', 'story'
+  title           String
+  status          String         @default("draft") // 'draft', 'in_progress', 'approved', 'archived'
+  owner           String
+  
+  // Structured data stored as JSON
+  data            String         // Full spec data as JSON
+  
+  // Search and AI fields
+  embedding       String?        // Vector embedding as JSON array
+  searchText      String?        // Concatenated text for FTS5
+  
+  // Hierarchy
+  projectId       String
+  project         Project        @relation(fields: [projectId], references: [id])
+  parentId        String?
+  parent          Spec?          @relation("SpecHierarchy", fields: [parentId], references: [id])
+  children        Spec[]         @relation("SpecHierarchy")
+  
+  // File sync
+  mdPath          String?        // Relative path to MD file
+  mdHash          String?        // Hash of MD content
+  syncStatus      String         @default("synced") // 'synced', 'pending', 'conflict'
+  
+  // Relations
+  tasks           Task[]         // Tasks created from this spec
+  relationships   SpecRelationship[] @relation("FromSpec")
+  relatedTo       SpecRelationship[] @relation("ToSpec")
+  history         SpecHistory[]
+  
+  @@index([projectId, type])
+  @@index([projectId, status])
+  @@index([parentId])
+  @@index([specId])
+}
+
+model SpecRelationship {
+  id               String   @id @default(cuid())
+  createdAt        DateTime @default(now())
+  fromSpecId       String
+  fromSpec         Spec     @relation("FromSpec", fields: [fromSpecId], references: [id])
+  toSpecId         String
+  toSpec           Spec     @relation("ToSpec", fields: [toSpecId], references: [id])
+  relationshipType String   // 'blocks', 'relates', 'depends'
+  metadata         String?  // Additional relationship data as JSON
+  
+  @@unique([fromSpecId, toSpecId, relationshipType])
+  @@index([fromSpecId])
+  @@index([toSpecId])
+}
+
+model SpecHistory {
+  id          String   @id @default(cuid())
+  createdAt   DateTime @default(now())
+  specId      String
+  spec        Spec     @relation(fields: [specId], references: [id])
+  action      String   // 'created', 'updated', 'synced', 'conflict_resolved'
+  changes     String   // JSON diff of changes
+  source      String   // 'ui', 'markdown', 'ai', 'sync'
+  userId      String?
+  agentId     String?
+  
+  @@index([specId, createdAt])
+}
+
+// ===== SYNC STATE TRACKING =====
+
+model SyncState {
+  id             String   @id @default(cuid())
+  specId         String   @unique
+  fieldChecksums String   // JSON object with per-field checksums
+  lastSyncedAt   DateTime
+  lastSource     String   // 'db' or 'markdown'
+  conflictData   String?  // JSON with unresolved conflicts
+}
+
+// ===== VECTOR SEARCH SUPPORT =====
+// Note: We'll use a separate vector store (sqlite-vss) for actual vector operations
+// This table tracks which specs have embeddings
+
+model SpecEmbedding {
+  id          String   @id @default(cuid())
+  specId      String   @unique
+  modelName   String   // e.g., 'text-embedding-3-small'
+  embedding   String   // JSON array of floats
+  createdAt   DateTime @default(now())
+  
+  @@index([specId])
+}
